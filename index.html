@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アンケート｜保健室分室</title>
+<style>
+  :root {
+    --pink: #E8537A;
+    --pink-light: #F7C5D3;
+    --pink-bg: #FDF0F4;
+    --navy: #1E2D5A;
+    --navy-mid: #2D4080;
+    --white: #ffffff;
+    --gray-bg: #F8F8F8;
+    --gray-border: #E8E8E8;
+    --gray-text: #666;
+    --text: #1a1a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: var(--gray-bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 0;
+  }
+  .header-bar {
+    background: var(--pink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 6px 16px;
+    color: white;
+  }
+  .header-body {
+    padding: 20px 20px 24px;
+  }
+  .header-title {
+    font-size: 11px;
+    color: var(--pink-light);
+    margin-bottom: 4px;
+    letter-spacing: 0.08em;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: white;
+  }
+  .header h1 span {
+    color: var(--pink-light);
+  }
+  .header-note {
+    font-size: 12px;
+    color: #BFC8E0;
+    line-height: 1.7;
+  }
+  .progress-wrap {
+    background: var(--navy);
+    padding: 0 20px 16px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 4px;
+    background: var(--pink);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px 14px 40px; }
+
+  .section {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--gray-border);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--navy);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pink-light);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+  }
+  .section-body { padding: 18px 16px; }
+
+  .q-block { margin-bottom: 20px; }
+  .q-block:last-child { margin-bottom: 0; }
+  .q-num {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .q-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .q-sub {
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-bottom: 8px;
+  }
+
+  .opt-list { display: flex; flex-direction: column; gap: 7px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gray-bg);
+    border: 1px solid var(--gray-border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt input[type=radio],
+  .opt input[type=checkbox] {
+    accent-color: var(--pink);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+  .opt label {
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .opt:has(input:checked) {
+    border-color: var(--pink);
+    background: var(--pink-bg);
+  }
+  .opt:has(input:checked) label {
+    color: var(--pink);
+    font-weight: 700;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid var(--gray-border);
+    border-radius: 10px;
+    background: var(--gray-bg);
+    color: var(--text);
+    resize: vertical;
+    line-height: 1.6;
+  }
+  textarea:focus { outline: none; border-color: var(--pink); }
+
+  .divider {
+    height: 1px;
+    background: var(--gray-border);
+    margin: 18px 0;
+  }
+
+  .cond-section { display: none; }
+
+  .submit-wrap { padding: 4px 0 0; }
+  .submit-btn {
+    width: 100%;
+    background: var(--pink);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: opacity 0.15s;
+  }
+  .submit-btn:active { opacity: 0.85; }
+  .submit-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 8px;
+  }
+
+  .thankyou {
+    display: none;
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--gray-border);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .ty-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--pink-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .ty-icon svg { width: 28px; height: 28px; }
+  .thankyou h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .thankyou p {
+    font-size: 13px;
+    color: var(--gray-text);
+    line-height: 1.9;
+  }
+  .thankyou .sign {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--pink);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-bar">保健室分室　〜ワークショップ開催のお知らせ〜</div>
+  <div class="header-body">
+    <div class="header-title">社風を良くするためのワークショップ</div>
+    <h1>みんなが「話せる」<br><span>対話の場づくり</span><br>アンケート</h1>
+    <div class="header-note">このアンケートは完全匿名です。<br>率直なご意見をお聞かせください。<br>回答は今後の活動の参考にいたします。</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+  </div>
+</div>
+
+<div class="wrap">
+<form id="form">
+
+<!-- セクションA -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">SECTION A</div>
+      <div class="section-title">全員の方にお聞きします</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="q-block">
+      <div class="q-num">A-1</div>
+      <div class="q-text">ワークショップに参加したことがありますか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="a1" id="a1y" value="ある" onchange="toggleCond()"><label for="a1y">ある</label></div>
+        <div class="opt"><input type="radio" name="a1" id="a1n" value="ない" onchange="toggleCond()"><label for="a1n">ない</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">A-2</div>
+      <div class="q-text">「保健室分室」の活動を知っていますか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="a2" value="よく知っている"><label>よく知っている</label></div>
+        <div class="opt"><input type="radio" name="a2" value="少し知っている"><label>少し知っている</label></div>
+        <div class="opt"><input type="radio" name="a2" value="ほとんど知らない"><label>ほとんど知らない</label></div>
+        <div class="opt"><input type="radio" name="a2" value="まったく知らない"><label>まったく知らない</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">A-3</div>
+      <div class="q-text">職場の雰囲気について、現在どう感じますか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="a3" value="とても話しやすい"><label>とても話しやすい</label></div>
+        <div class="opt"><input type="radio" name="a3" value="まあまあ話しやすい"><label>まあまあ話しやすい</label></div>
+        <div class="opt"><input type="radio" name="a3" value="どちらとも言えない"><label>どちらとも言えない</label></div>
+        <div class="opt"><input type="radio" name="a3" value="やや話しにくい"><label>やや話しにくい</label></div>
+        <div class="opt"><input type="radio" name="a3" value="話しにくい"><label>話しにくい</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">A-4</div>
+      <div class="q-text">職場で悩みや困りごとを相談できる場・人はありますか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="a4" value="十分にある"><label>十分にある</label></div>
+        <div class="opt"><input type="radio" name="a4" value="少しある"><label>少しある</label></div>
+        <div class="opt"><input type="radio" name="a4" value="あまりない"><label>あまりない</label></div>
+        <div class="opt"><input type="radio" name="a4" value="まったくない"><label>まったくない</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">A-5</div>
+      <div class="q-text">職場環境や社風について、気になること・改善してほしいことがあればご記入ください。</div>
+      <div class="q-sub">任意</div>
+      <textarea name="a5" placeholder="自由にご記入ください"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- セクションB（参加あり） -->
+<div class="section cond-section" id="sec-b">
+  <div class="section-header">
+    <div>
+      <div class="section-label">SECTION B</div>
+      <div class="section-title">参加したことがある方へ</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="q-block">
+      <div class="q-num">B-1</div>
+      <div class="q-text">参加した回数を教えてください。</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="b1" value="1回"><label>1回</label></div>
+        <div class="opt"><input type="radio" name="b1" value="2〜3回"><label>2〜3回</label></div>
+        <div class="opt"><input type="radio" name="b1" value="4回以上"><label>4回以上</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">B-2</div>
+      <div class="q-text">参加して、職場でのコミュニケーションに変化を感じましたか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="b2" value="とても感じた"><label>とても感じた</label></div>
+        <div class="opt"><input type="radio" name="b2" value="少し感じた"><label>少し感じた</label></div>
+        <div class="opt"><input type="radio" name="b2" value="あまり感じなかった"><label>あまり感じなかった</label></div>
+        <div class="opt"><input type="radio" name="b2" value="まったく感じなかった"><label>まったく感じなかった</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">B-3</div>
+      <div class="q-text">参加して、よかったと思いますか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="b3" value="とてもよかった"><label>とてもよかった</label></div>
+        <div class="opt"><input type="radio" name="b3" value="まあよかった"><label>まあよかった</label></div>
+        <div class="opt"><input type="radio" name="b3" value="どちらとも言えない"><label>どちらとも言えない</label></div>
+        <div class="opt"><input type="radio" name="b3" value="あまりよくなかった"><label>あまりよくなかった</label></div>
+        <div class="opt"><input type="radio" name="b3" value="よくなかった"><label>よくなかった</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">B-4</div>
+      <div class="q-text">カードゲーム形式の対話という進め方について、どう感じましたか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="b4" value="話しやすくてよかった"><label>話しやすくてよかった</label></div>
+        <div class="opt"><input type="radio" name="b4" value="普通だった"><label>普通だった</label></div>
+        <div class="opt"><input type="radio" name="b4" value="少しやりにくかった"><label>少しやりにくかった</label></div>
+        <div class="opt"><input type="radio" name="b4" value="やりにくかった"><label>やりにくかった</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">B-5</div>
+      <div class="q-text">ワークショップへのご意見・ご感想・改善案があればご記入ください。</div>
+      <div class="q-sub">任意</div>
+      <textarea name="b5" placeholder="自由にご記入ください"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- セクションC（参加なし） -->
+<div class="section cond-section" id="sec-c">
+  <div class="section-header">
+    <div>
+      <div class="section-label">SECTION C</div>
+      <div class="section-title">参加したことがない方へ</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="q-block">
+      <div class="q-num">C-1</div>
+      <div class="q-text">参加しなかった主な理由を教えてください。</div>
+      <div class="q-sub">複数選択可</div>
+      <div class="opt-list">
+        <div class="opt"><input type="checkbox" name="c1" value="日程が合わなかった"><label>日程が合わなかった</label></div>
+        <div class="opt"><input type="checkbox" name="c1" value="業務が忙しかった"><label>業務が忙しかった</label></div>
+        <div class="opt"><input type="checkbox" name="c1" value="内容をよく知らなかった"><label>内容をよく知らなかった</label></div>
+        <div class="opt"><input type="checkbox" name="c1" value="参加しにくい雰囲気があった"><label>参加しにくい雰囲気があった</label></div>
+        <div class="opt"><input type="checkbox" name="c1" value="必要性を感じなかった"><label>必要性を感じなかった</label></div>
+        <div class="opt"><input type="checkbox" name="c1" value="その他"><label>その他</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">C-2</div>
+      <div class="q-text">今後、参加してみたいと思いますか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="c2" value="ぜひ参加したい"><label>ぜひ参加したい</label></div>
+        <div class="opt"><input type="radio" name="c2" value="機会があれば参加したい"><label>機会があれば参加したい</label></div>
+        <div class="opt"><input type="radio" name="c2" value="あまり参加したくない"><label>あまり参加したくない</label></div>
+        <div class="opt"><input type="radio" name="c2" value="参加したくない"><label>参加したくない</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">C-3</div>
+      <div class="q-text">参加しやすくなるための工夫や、希望する内容があればご記入ください。</div>
+      <div class="q-sub">任意</div>
+      <textarea name="c3" placeholder="自由にご記入ください"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- セクションD -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">SECTION D</div>
+      <div class="section-title">今後の活動について（全員）</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="q-block">
+      <div class="q-num">D-1</div>
+      <div class="q-text">この取り組みを今後も継続すべきだと思いますか？</div>
+      <div class="opt-list">
+        <div class="opt"><input type="radio" name="d1" value="ぜひ継続してほしい"><label>ぜひ継続してほしい</label></div>
+        <div class="opt"><input type="radio" name="d1" value="続けてほしい"><label>続けてほしい</label></div>
+        <div class="opt"><input type="radio" name="d1" value="どちらとも言えない"><label>どちらとも言えない</label></div>
+        <div class="opt"><input type="radio" name="d1" value="あまり必要ないと思う"><label>あまり必要ないと思う</label></div>
+        <div class="opt"><input type="radio" name="d1" value="必要ないと思う"><label>必要ないと思う</label></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="q-block">
+      <div class="q-num">D-2</div>
+      <div class="q-text">保健室分室の活動に対して、ご意見・ご提案があればご自由にお書きください。</div>
+      <div class="q-sub">任意</div>
+      <textarea name="d2" placeholder="自由にご記入ください"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<div class="submit-wrap">
+  <button type="button" class="submit-btn" onclick="submitForm()">回答を送信する</button>
+  <div class="submit-note">送信後に回答内容を修正することはできません</div>
+</div>
+
+</form>
+
+<div class="thankyou" id="thankyou">
+  <div class="ty-icon">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="14" fill="#E8537A"/>
+      <path d="M8 14.5L12 18.5L20 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h2>ご回答ありがとうございました</h2>
+  <p>いただいたご意見は<br>今後の活動に活かしてまいります。</p>
+  <div class="sign">保健室分室</div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleCond() {
+  var a1 = document.querySelector('input[name="a1"]:checked');
+  if (!a1) return;
+  var secB = document.getElementById('sec-b');
+  var secC = document.getElementById('sec-c');
+  if (a1.value === 'ある') {
+    secB.style.display = 'block';
+    secC.style.display = 'none';
+  } else {
+    secB.style.display = 'none';
+    secC.style.display = 'block';
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  var checked = document.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').length;
+  var pct = Math.min(100, Math.round(checked / 10 * 100));
+  document.getElementById('prog').style.width = pct + '%';
+}
+
+document.querySelectorAll('input, textarea').forEach(function(el) {
+  el.addEventListener('change', updateProgress);
+  el.addEventListener('input', updateProgress);
+});
+
+function submitForm() {
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('thankyou').style.display = 'block';
+  document.getElementById('prog').style.width = '100%';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
